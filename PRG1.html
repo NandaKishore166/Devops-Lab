@@ -2,32 +2,41 @@
 <html> 
 <head> 
 <title>User Registration Form</title> 
+
 <script> 
 function validateForm() { 
-var name = document.getElementById("name").value; 
-            var email = document.getElementById("email").value; 
-            var password = document.getElementById("password").value; 
- 
-            if (name == "" || email == "" || password == "") { 
-                alert("All fields are required!"); 
-                return false; 
-            } else { 
-                alert("Registration Successful!"); 
-                return true; 
-            } 
-        } 
-    </script> 
+    var name = document.getElementById("name").value; 
+    var email = document.getElementById("email").value; 
+    var password = document.getElementById("password").value; 
+
+    if (name == "" || email == "" || password == "") { 
+        alert("All fields are required!"); 
+        return false; 
+    } 
+    else if (password.length < 6) {   // added validation line
+        alert("Password must be at least 6 characters!");
+        return false;
+    }
+    else { 
+        alert("Registration Successful!"); 
+        document.getElementById("regForm").reset(); // added line to clear form
+        return false; 
+    } 
+} 
+</script> 
+
 </head> 
- 
+
 <body> 
-    <h2>Event Registration Form</h2> 
- 
-    <form onsubmit="return validateForm()"> 
-        Name: <input type="text" id="name"><br><br> 
-        Email: <input type="email" id="email"><br><br> 
-        Password: <input type="password" id="password"><br><br> 
- 
-        <input type="submit" value="Register"> 
-    </form> 
+<h2>Event Registration Form</h2> 
+
+<form id="regForm" onsubmit="return validateForm()"> 
+    Name: <input type="text" id="name" required><br><br> 
+    Email: <input type="email" id="email" required><br><br> 
+    Password: <input type="password" id="password" required><br><br> 
+
+    <input type="submit" value="Register"> 
+</form> 
+
 </body> 
-</html> 
+</html>
